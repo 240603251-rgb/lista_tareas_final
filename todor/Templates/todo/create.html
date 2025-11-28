@@ -1,0 +1,23 @@
+{% extends 'base.html'%}
+{% block content %}
+    <form action="" method="post"> 
+        <section class="todo-section">
+            <h3 class="todo-title">{% block title %} Ingresar Tarea {% endblock %}</h3>
+            <fieldset>
+                <div class="todo-group">
+                    <label for="title" class="todo-label">Titulo:</label>
+                    <input type="text" id="title" name="title" required class="todo-input">
+                </div>
+                <div class="todo-group">
+                    <label for="desc" class="todo-label">Descripcion:</label>
+                    <textarea id="desc" name="desc" rows="3" class="todo-textarea"></textarea>
+                </div>
+                <hr>
+                <div class="todo-actions">
+                    <input type="submit" value="Guardar" class="todo-button todo-button-primary">
+                    <a href="{{url_for('todo.index')}}" class="todo-button todo-button-secondary">Cancelar</a>
+                </div>
+            </fieldset>
+        </section>
+    </form>
+{% endblock %}

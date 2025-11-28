@@ -1,0 +1,36 @@
+{% extends 'base.html'%}
+{% block content %}
+<nav class="todo-list-header">
+    <h1 class="list-title">{% block title %}Lista de tareas{% endblock %}</h1>
+    <a class="todo-button todo-button-primary" href="{{url_for('todo.create')}}">Nueva Tarea</a>
+</nav>
+<hr class="list-divider">
+<table class="todo-table">
+    <thead>
+        <tr>
+            <th>Tareas</th>
+            <th>Descripción</th>
+            <th class="status-col">Estado</th>
+            <th class="action-col"></th>
+            <th class="action-col"></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for todo in todos | reverse %}
+        {% if g.user.id == todo.create_by %}
+        <tr class="{% if todo.state %}todo-completed{% else %}todo-pending{% endif %}">
+            <td class="todo-title-cell">{{ todo.title }}</td>
+            <td class="todo-desc-cell">{{ todo.desc }}</td>
+            <td class="todo-state-cell">
+                <span class="state-indicator state-{{ 'complete' if todo.state else 'pending' }}">
+                    {{ 'Completada' if todo.state else 'Pendiente' }}
+                </span>
+            </td>
+            <td><a href="{{url_for('todo.update', id = todo.id)}}" class="todo-action-link edit-link">Editar</a></td>
+            <td><a href="{{url_for('todo.delete', id = todo.id)}}" class="todo-action-link delete-link">Eliminar</a></td>
+        </tr>
+        {% endif %}
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html'%}
+{% block content %}
+    <section class="todo-section">
+        <h3 class="todo-title">{% block title %}Editar tarea{% endblock %}</h3>
+        <form action="" method="post" class="todo-form">
+            <fieldset>
+                <div class="todo-group">
+                    <label for="title" class="todo-label">Titulo:</label>
+                    <input type="text" id="title" name="title" required value="{{todo.title}}" class="todo-input">
+                </div>
+                <div class="todo-group">
+                    <label for="desc" class="todo-label">Descripcion</label>
+                    <textarea id="desc" name="desc" rows="3" class="todo-textarea">{{ todo.desc }}</textarea>
+                </div>
+                <br>
+                <div class="todo-group todo-group-checkbox">
+                    <label for="state" class="todo-label-checkbox">Completado: </label>
+                    <input type="checkbox" name="state" id="state" class="todo-checkbox" {% if todo.state == true %} checked {%endif%}>
+                </div>
+                <hr>
+                <div class="todo-actions">
+                    <input type="submit" value="Guardar" class="todo-button todo-button-primary">
+                    <a href="{{url_for('todo.index')}}" class="todo-button todo-button-secondary">Cancelar</a>
+                </div>
+            </fieldset>
+        </form>
+    </section>
+{% endblock %}

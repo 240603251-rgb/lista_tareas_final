@@ -1,0 +1,449 @@
+
+html{
+    box-sizing: border-box;
+    font-size: 62.5%; /*1REM es 10 px*/
+}
+*, *:before, *:after{
+    box-sizing: inherit;
+}
+body{
+      font-family: "Raleway", sans-serif;
+      font-size: 1.6rem;
+      line-height: 2;
+}
+
+/**Globales*/
+h1{
+    font-size: 5rem;
+}
+h2{
+    font-size: 4rem;
+}
+h3{
+    font-size: 3rem;
+}
+h1, h2, h3{
+    font-family: "Playfair Display", serif;
+    margin: 0 0 5rem 0;
+}
+a{
+    text-decoration: none;
+    color: #000;
+}
+.contenedor{
+    max-width: 120rem;
+    margin: 0 auto;
+}
+img{
+    max-width: 100%; /*la imagen toma el tamano del contenedor  conten 300 imagen 600 */
+    display: block;
+}
+
+/*UTILIDADES*/
+.max-width{
+    max-width: 30rem;
+    height: 5rem;
+}
+
+.btn{
+    background: hsl(207, 4%, 47%);
+    display: block;
+    color: #fff;
+    text-transform: uppercase;
+    font-weight: 900;
+    padding: 1rem;
+    transition: background .3s ease-out;
+    border-radius: 5px;
+}
+.btn:hover{
+    background: #373a30;
+}
+
+
+/*Navegacion*/
+.nav-principal{
+    
+    padding: 2rem 0;
+    display: flex;
+    flex-direction:row; /*cuatro posibles valores*/
+    /*en direccion row justify-content es para alinear horizontalmente y align-items es vertical*/
+    justify-content: space-between; /*tiene varios valores*/
+    align-items: center; /*tiene varios valores*/
+    background-color: #000;
+}
+.nav-principal a{
+    color: #fff;
+    font-size: 2.5rem;
+}
+.nav-principal a:hover{
+    color: #ffffff87;
+}
+.nav-principal .nav-link:nth-child(1){
+    margin-right: 3rem;
+}
+
+
+/*Index*/
+.contendio{
+    text-align: center;
+}
+.contendio h1{
+    margin-bottom: 0;
+}
+.contendio .desc{
+    margin-top: 0;
+}
+.contendio .botones{
+    display: flex;
+    justify-content: center;
+}
+.contendio .btn{
+    background: hsl(207, 4%, 47%);
+    display: block;
+    color: #fff;
+    text-transform: uppercase;
+    font-weight: 900;
+    padding: 1rem;
+    transition: background .3s ease-out;
+    border-radius: 5px;
+}
+.contendio .btn:nth-child(1){
+    margin-right: 3rem;
+}
+.contendio .btn:hover{
+    background: #373a30;
+}
+
+
+/*Registrar*/
+.formulario{
+    max-width: 40rem;
+    margin: 0 auto;
+}
+.formulario fieldset{
+    border: 3px solid black;
+    margin-bottom: 2rem;
+    margin-top: 4rem;
+}
+.formulario legend{
+    background: #434b4f;
+    width: 100%;
+    text-align: center;
+    color: #fff;
+    text-transform: uppercase;
+    font-weight: 900;
+    padding: 1rem;
+    margin-bottom: 2rem;
+}
+
+.campo{
+    display: flex;
+    margin-bottom: 2rem;
+}
+.campo label{
+    flex-basis: 16rem;
+}
+.registrar{
+  display: flex;
+  justify-content: center;
+}
+
+/*Mensaje de error cuando ya se encuentra registrado un usuario*/
+.container-error{
+    background-color: #f5bbbb;
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: 1rem;
+    border-radius: 1rem;
+}
+.container-error p{
+    text-align: center;
+    margin: 0;
+    font-size: 2rem;
+    color: #cf2c2c;
+}
+
+/*TAREAS*/
+.nav-tarea{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-left: 4rem;
+    padding-right: 4rem;
+}
+.nav-tarea h1{
+    margin-bottom: 0;
+}
+
+/* ----------------------------------- */
+/* Estilos del Contenedor Principal */
+/* ----------------------------------- */
+.todo-section {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 10px;
+    background-color: #ffffff;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.todo-title {
+    text-align: center;
+    color: #007bff; /* Color primario */
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #f0f0f0;
+}
+
+/* ----------------------------------- */
+/* Estilos de Campos del Formulario */
+/* ----------------------------------- */
+.todo-group {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: flex-start; /* Alineación superior para etiquetas largas/textarea */
+}
+
+.todo-label {
+    flex: 0 0 120px; /* Ancho fijo para la etiqueta */
+    font-weight: 600; /* Semi-bold */
+    color: #333;
+    padding-top: 10px; /* Alineación con el input */
+    margin-right: 15px;
+}
+
+/* Estilos para los campos de texto y textarea */
+.todo-input,
+.todo-textarea {
+    flex-grow: 1;
+    padding: 10px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+.todo-input:focus,
+.todo-textarea:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    outline: none;
+}
+
+.todo-textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+/* ----------------------------------- */
+/* Estilos del Checkbox */
+/* ----------------------------------- */
+.todo-group-checkbox {
+    align-items: center;
+    /* Ajustar la disposición si la etiqueta del checkbox es larga */
+}
+
+.todo-label-checkbox {
+    flex: 0 0 120px;
+    margin-right: 15px;
+    font-weight: 600;
+    color: #333;
+    padding-top: 0;
+}
+
+.todo-checkbox {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    /* Estilos base del navegador, se puede personalizar más con CSS avanzado si es necesario */
+}
+
+
+/* ----------------------------------- */
+/* Estilos de Acciones (Botones) */
+/* ----------------------------------- */
+.todo-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.todo-button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none; /* Para el enlace de Cancelar */
+    text-align: center;
+    transition: background-color 0.3s ease, opacity 0.3s ease;
+}
+
+/* Botón Principal (Guardar) */
+.todo-button-primary {
+    background-color: #28a745; /* Verde */
+    color: white;
+}
+
+.todo-button-primary:hover {
+    background-color: #218838;
+}
+
+/* Botón Secundario (Cancelar) */
+.todo-button-secondary {
+    background-color: #f8f9fa; /* Gris claro */
+    color: #333;
+    border: 1px solid #ced4da;
+}
+
+.todo-button-secondary:hover {
+    background-color: #e2e6ea;
+}
+
+
+/* ----------------------------------- */
+/* 1. Estilos del Contenedor y Encabezado */
+/* ----------------------------------- */
+body {
+    background-color: #f7f7f7; /* Fondo general muy claro */
+}
+
+.todo-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    margin-bottom: 20px;
+}
+
+.list-title {
+    color: #333;
+    font-size: 2.2em;
+    font-weight: 300; /* Fuente más delgada para un look moderno */
+    margin: 0;
+}
+
+/* Botón "Nueva Tarea" (Moderno) */
+.todo-button-primary {
+    background-color: #5d5dff; /* Azul vibrante */
+    color: white;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 50px; /* Bordes muy redondeados (Pill shape) */
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 10px rgba(93, 93, 255, 0.4);
+    transition: all 0.3s ease;
+}
+
+.todo-button-primary:hover {
+    background-color: #4646c8;
+    box-shadow: 0 6px 15px rgba(93, 93, 255, 0.6);
+}
+
+.list-divider {
+    border: 0;
+    height: 1px;
+    background-color: #e0e0e0;
+    margin: 10px 0 35px 0;
+}
+
+/* ----------------------------------- */
+/* 2. Estilos de la Tabla (Table) */
+/* ----------------------------------- */
+.todo-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* Encabezados de la Tabla */
+.todo-table th {
+    background-color: #333; /* Fondo oscuro */
+    color: white;
+    font-weight: 400; /* Normal weight */
+    padding: 15px;
+    text-align: left;
+    text-transform: uppercase;
+    font-size: 0.9em;
+    letter-spacing: 0.5px;
+}
+
+/* Celdas del Cuerpo de la Tabla */
+.todo-table td {
+    padding: 15px;
+    border-bottom: 1px solid #f0f0f0;
+    color: #444;
+    transition: background-color 0.3s ease;
+}
+
+/* Tarea Completada */
+.todo-completed {
+    /* Mantener el fondo blanco, pero usar una opacidad */
+    opacity: 0.6;
+}
+
+/* Efecto Hover en las Filas */
+.todo-table tbody tr:not(.todo-completed):hover {
+    background-color: #fafafa;
+}
+
+/* ----------------------------------- */
+/* 3. Indicador de Estado (Badge) */
+/* ----------------------------------- */
+.state-indicator {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.state-complete {
+    background-color: #e0ffe0; /* Verde muy claro */
+    color: #008000;
+}
+
+.state-pending {
+    background-color: #ffe0e0; /* Rojo muy claro */
+    color: #b30000;
+}
+
+/* ----------------------------------- */
+/* 4. Estilos de las Acciones (Editar/Eliminar) */
+/* ----------------------------------- */
+.action-col {
+    width: 80px;
+    text-align: center;
+}
+
+.todo-action-link {
+    text-decoration: none;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.edit-link {
+    color: #5d5dff; /* Azul */
+}
+.edit-link:hover {
+    background-color: #e6e6ff;
+}
+
+.delete-link {
+    color: #dc3545; /* Rojo */
+}
+.delete-link:hover {
+    background-color: #ffeaea;
+}
